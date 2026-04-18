@@ -1,0 +1,214 @@
+\documentclass[]{report}
+\usepackage[ngerman]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amssymb}
+
+\begin{document}
+Michail Cheklin - \today
+\section*{Aufg. 1}
+Gegeben sei der reguläre Ausdruck r = (a|b)(c|d|$\varepsilon$).
+
+~\\
+(a) Zeigen Sie unter Verwendung der Ableitungsrelation von Folie 32, dass
+\textit{L(r)} das Wort \textit{ac} enthält.
+\begin{proof}
+\begin{equation}
+	\begin{aligned}
+		&(a|b)(c|d|\varepsilon)\\ \stackrel{\text{Folie 32, Punkt 2}}{\Rightarrow}&a(c|d|\varepsilon) \\
+		\stackrel{\text{Folie 32, Punkt 2 und 7}}{\Rightarrow}&ac
+	\end{aligned}
+\end{equation}
+\end{proof}
+
+~\\
+(b) Geben Sie \textit{L(r)} komplett an.
+\begin{equation}
+	\begin{aligned}
+		&L((a|b)(c|d|\varepsilon))\\
+		\stackrel{\text{Konkatenation}}{=} &\{uv \,|\, u \in L((a|b)), v \in L((c|d|\varepsilon))\}  \\
+		\stackrel{\text{Alternativen}}{=} &\{uv \,|\, u \in L(a) \cup L(b), v \in L(c) \cup L(d) \cup L(\varepsilon)\} \\
+		\stackrel{\text{Einzelne Alphabetzeichen}}{=} &\{uv \,|\, u \in \{a\} \cup \{b\}, v \in \{c\} \cup \{d\} \cup \{\varepsilon\}\}\\
+		\stackrel{\text{Mengenvereinigungen zusammenfassen}}{=} &\{uv \,|\, u \in \{a, b\}, v \in \{c, d, \varepsilon\} \}\\
+	\end{aligned}
+\end{equation}
+
+
+\section*{Aufg. 2}
+Entfalten Sie die Abkürzungen (siehe Folie 33) im regulären Ausdruck $((a^+b)^+c)^+$ vollständig.
+
+\begin{equation}
+	\begin{aligned}
+		&((a^+b)^+c)^+\\ 
+		=&((aa^*b)^+c)^+ \\
+		=&((aa^*b)(aa^*b)^*)^+ \\
+		=&(aa^*b)(aa^*b)^*)(aa^*b)(aa^*b)^*)^* \\
+	\end{aligned}
+\end{equation}
+
+\section*{Aufg. 3}
+Welche der Operationen |, ·, *, ?, + auf regulären Ausdrücken sind assoziativ? Kommutativ? Idempotent? Haben ein neutrales Element? Erfüllen ein Distributivgesetz?
+
+Bemerkung: |, · sind binäre Operatoren; $^*$, ? und $^+$ sind unäre Operatoren. Auf den binären Operationen werden Assoziativität, Kommutativität sowie die Existenz eines neutralen Elements geprüft. Zwischen | und · wird zusätzlich die Distributivität geprüft. Auf den unären Operatoren wird die Idempotenz geprüft.
+
+
+Seien r, s und t reguläre Ausdrücke
+\subsection*{Assoziativität}
+
+\subsubsection*{Operator |}
+\begin{equation}
+	\begin{aligned}
+		&(r|s)|t\\ 
+		=&L(r|s) \cup L(t) \\
+		=&(L(r) \cup L(s)) \cup L(t) \\
+		\stackrel{\cup\text{ assoziativ}}{=}&(L(r \cup (L(s) \cup L(t))\\
+		=&L(r) \cup L(s|t)\\
+		=&r|(s|t)
+	\end{aligned}
+\end{equation}
+| ist assoziativ auf regulären Ausdrücken
+
+\subsubsection*{Operator ·}
+\begin{equation}
+	\begin{aligned}
+		&(r\cdot s)\cdot t\\ 
+		=& \{ut| u \in L(r\cdot s), t \in L(t)\}\\
+		=& \{ut| u \in \{rs|r \in L(r), s \in L(s)\}, t \in L(t) \}\\
+		=& \{rst| r \in L(r), s \in L(s), t \in L(t) \}\\
+		=& \{rv| r \in L(r), v \in \{st|s \in L(s), t \in L(t)\} \}\\
+		=& \{rv| r \in L(r), v \in L(s\cdot t)\} \}\\
+		=& r\cdot (s\cdot t)
+	\end{aligned}
+\end{equation}
+· ist assoziativ auf regulären Ausdrücken
+
+\subsection*{Kommutativität}
+\subsubsection*{Operator |}
+\begin{equation}
+	\begin{aligned}
+		&(r|s)\\ 
+		=&L(r|s) \\
+		=&L(r) \cup L(s) \\
+		\stackrel{\cup\,kommutativ}{=}&L(s) \cup L(r)\\
+		=&(s|r)
+	\end{aligned}
+\end{equation}
+| ist kommutativ auf regulären Ausdrücken
+
+\subsubsection*{Operator ·}
+
+Gegenbeispiel (über $\Sigma = \{0, 1\}$): Seien r = 0, s = 1. Dann sind r·s = 01, s·r = 10. 01 $\in$ r·s, aber 01 $\notin$ s·r. Also ist · nicht kommutativ auf regulären Ausdrücken.
+
+\subsection*{Existenz eines neutralen Elements}
+\subsubsection*{Operator |}
+Für ein neutrales Element x innerhalb der regulären Ausdrücke gilt:
+\begin{equation}
+	\begin{aligned}
+		&(r|x) = (r)\\ 
+		\Leftrightarrow &L(r) \cup L(x) = L(r)\\
+		\stackrel{\setminus L(r) \text{ auf beiden Seiten}}{\Leftrightarrow} &L(x) = \emptyset\\
+	\end{aligned}
+\end{equation}
+Nach Folie 31 kann kein regulärer Ausdruck die leere Sprache darstellen (in Zeichen: $(\nexists x\in Regex)[L(x) = \emptyset]$). Somit hat der Operator | in den regulären Ausdrücken kein neutrales Element.
+
+\subsubsection*{Operator ·}
+Nach Folie 31 gilt: $L(r\cdot s) = \{uv, u \in L(r), v \in L(s)\}$. Für ein neutrales Element x über den Operator · gilt: 
+\begin{equation}
+	\begin{aligned}
+		&L(r) = L(r·x)\\
+		\Leftrightarrow&L(r) = \{uv| u \in L(r), v \in L(x)\} \\
+		\Leftrightarrow&\{u| u \in L(r)\} = \{uv| u \in L(r), v \in L(x)\}\\
+		\stackrel{\text{Entfernen des Strings u von links}}{\Leftrightarrow}& \{\varepsilon\} = \{v|v \in L(x)\}\\
+		\Leftrightarrow& \{v|v \in L(x)\} = \varepsilon \\
+		\Leftrightarrow& L(x) = \{\varepsilon\}\\
+		\Leftrightarrow& x = \varepsilon
+	\end{aligned}
+\end{equation}
+Somit ist das neutrale Element des Operators · über den regulären Ausdrücken $\varepsilon$.
+
+\subsection*{Distributivität}
+\subsubsection*{Operator |}
+Damit die Distributivität von | gilt, muss gelten:
+\begin{equation}
+	r|(s \cdot t) = (r|s)\cdot (r|t)
+\end{equation}
+Gegenbeispiel über $\Sigma = \{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}$: Sei r = 1, s = 2, t = 3. Dann sind $r|(s \cdot t)$ = 1|(23) und $(r|s)\cdot (r|t)$ = (1|2)(1|3). Es gilt: $11 \in (1|2)(1|3) = (r|s)\cdot (r|t)$, aber $11 \notin 1|(23) = r|(s \cdot t)$. Somit ist | nicht distributiv.
+
+
+\subsubsection*{Operator ·}
+Damit die Distributivität von · gilt, muss gelten:
+\begin{equation}
+	r\cdot (s|t) = (r\cdot s)|(r\cdot t)
+\end{equation}
+
+\begin{equation}
+	\begin{aligned}
+		&r\cdot (s|t)\\
+		=& \{uv| u \in L(r), v \in L(s|t)\}\\
+		=& \{uv| u \in L(r), v \in (L(s) \cup L(t))\}\\
+		\stackrel{\text{Vorderer Teil u ist gleich}}{=}& \{uv| u \in L(r), v \in L(s)\} \cup \{uv| u \in L(r), v \in L(t)\} \\
+		=& L(r\cdot s) \cup L(r\cdot t)\\
+		=& L((r\cdot s)|(r \cdot t))
+	\end{aligned}
+\end{equation}
+Somit ist · distributiv
+
+\section*{Idempotenz}
+\subsubsection*{Operator $^*$}
+Da die einfache Anwendung von $^*$ auf r die n-fache Wiederholung von r bereits für alle $n \in \mathbb{N}_0$ enthält, ändert die zweite Anwendung des $^*$-Operators nichts mehr an dem sich ergebenden regulären Ausdruck. Somit ist $^*$ idempotent.
+
+\subsubsection*{Operator $^+$}
+\begin{equation}
+	\begin{aligned}
+		&(r^+)^+\\
+		=&(r^+)(r^+)^*\\
+		\stackrel{\text{Substitution }r := r^+}{=}&rr^*\\
+		=&r^+
+	\end{aligned}
+\end{equation}
+Somit ist $^+$ idempotent.
+
+\subsubsection*{Operator ?}
+\begin{equation}
+	\begin{aligned}
+		&(r?)?\\
+		=&(r|\varepsilon)?\\
+		=&((r|\varepsilon)|\varepsilon)\\
+		\stackrel{\text{Assoziativität von | }}{=}&(r|\varepsilon|\varepsilon)\\
+		=&(r|\varepsilon)\\
+		=&r?
+	\end{aligned}
+\end{equation}
+Somit ist ? idempotent.
+
+\section*{Aufg. 4}
+Wir betrachten \char34 Zahlworte\char34: Zeichenfolgen aus $L([0-9]^+)$. Insbesondere
+sind führende Nullen erlaubt.
+Geben Sie jeweils einen regulären Ausdruck an für:
+
+~\\
+(a) alle Zahlworte, die den Wert 42 darstellen
+\[r = 0^*42\]
+
+~\\
+(b) alle Zahlworte, die nicht den Wert 42 darstellen
+\[r = 0^*[0-35-9][0-9]\,|\,0^*4[013-9]\,|\,[0-9]^*[1-9][0-9][0-9]\]
+Erklärung: Dieser reguläre Ausdruck ist aus 3 Fallunterscheidungen zusammengesetzt:
+\begin{enumerate}
+	\item $0^*[0-35-9][0-9]$ - Alle vom Wert her zweistelligen Zahlen, die nicht zwischen 40 und 49 liegen
+	\item $0^*4[013-9]$ - Alle Zahlen, die vom Wert her zwischen 40 und 49 liegen, mit Ausnahme von 42
+	\item $[0-9]^*[1-9][0-9][0-9]$ - Alle Zahlen, die vom Wert her drei- oder mehrstellig sind und somit nicht 42 sein können. 
+\end{enumerate}
+
+~\\
+(c) alle Zahlworte, die einen größeren Wert als 42 darstellen.
+\[r = 0^*[5-9][0-9]\,|\,0^*4[3-9]\,|\,[0-9]^*[1-9][0-9][0-9] \]
+Erklärung: Dieser reguläre Ausdruck ist aus 3 Fallunterscheidungen zusammengesetzt:
+\begin{enumerate}
+	\item $0^*[5-9][0-9]$ - Alle vom Wert her zweistelligen Zahlen, die 50 oder größer sind
+	\item $0^*4[3-9]$ - Alle Zahlen, die vom Wert her zwischen 40 und 49 liegen und größer als 42 sind
+	\item $[0-9]^*[1-9][0-9][0-9]$ - Alle Zahlen, die vom Wert her drei- oder mehrstellig sind und somit größer als 42 sein müssen. 
+\end{enumerate}
+
+\end{document}          
