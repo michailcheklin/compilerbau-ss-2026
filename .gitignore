@@ -1,3 +1,7 @@
+# drawio Backups:
+*.bkp
+
+
 # Quelle: https://github.com/github/gitignore/blob/main/TeX.gitignore
 ## Core latex/pdflatex auxiliary files:
 *.aux
@@ -20,7 +24,9 @@
 # these rules might exclude image files for figures etc.
 # *.ps
 # *.eps
-*.pdf
+# *.pdf
+
+
 
 ## Generated if empty string is given at "Please type another file name for output:"
 .pdf
