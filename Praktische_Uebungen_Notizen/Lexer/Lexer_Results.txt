@@ -1,0 +1,1429 @@
+Lexing ./Examples/alt_quersumme.c:
+INPUT:
+
+"#include <stdio.h>\n\nint main() {\n  int digit, sum, count;\n  digit = 0;\n  sum = 0;\n  count = 0 - 1;\n  while (digit >= 0) {\n    count = count + 1;\n    if (count % 2 == 0)\n      sum = sum + digit;\n    else\n      sum = sum - digit;\n    scanf(\"%d\", &digit);\n  }\n  printf(\"%d\", sum);\n  return 0;\n}\n"
+
+TOKENS:
+
+IncludeStatement "#include <stdio.h>"
+LineTerminator
+LineTerminator
+PrimitiveTypeKeyword "int"
+Identifier "main"
+RoundBracketOpen
+RoundBracketClose
+BeginOfBlock
+LineTerminator
+PrimitiveTypeKeyword "int"
+Identifier "digit"
+EnumerationSeparator
+Identifier "sum"
+EnumerationSeparator
+Identifier "count"
+EndOfStatement
+LineTerminator
+Identifier "digit"
+AssignmentOperator
+Number "0"
+EndOfStatement
+LineTerminator
+Identifier "sum"
+AssignmentOperator
+Number "0"
+EndOfStatement
+LineTerminator
+Identifier "count"
+AssignmentOperator
+Number "0"
+ArithmeticOperator "-"
+Number "1"
+EndOfStatement
+LineTerminator
+WhileKeyword
+RoundBracketOpen
+Identifier "digit"
+ComparisonOperator ">="
+Number "0"
+RoundBracketClose
+BeginOfBlock
+LineTerminator
+Identifier "count"
+AssignmentOperator
+Identifier "count"
+ArithmeticOperator "+"
+Number "1"
+EndOfStatement
+LineTerminator
+IfKeyword
+RoundBracketOpen
+Identifier "count"
+ArithmeticOperator "%"
+Number "2"
+ComparisonOperator "=="
+Number "0"
+RoundBracketClose
+LineTerminator
+Identifier "sum"
+AssignmentOperator
+Identifier "sum"
+ArithmeticOperator "+"
+Identifier "digit"
+EndOfStatement
+LineTerminator
+ElseKeyword
+LineTerminator
+Identifier "sum"
+AssignmentOperator
+Identifier "sum"
+ArithmeticOperator "-"
+Identifier "digit"
+EndOfStatement
+LineTerminator
+Identifier "scanf"
+RoundBracketOpen
+FormatSpecifier "\"%d\""
+EnumerationSeparator
+AmpersandOperator
+Identifier "digit"
+RoundBracketClose
+EndOfStatement
+LineTerminator
+EndOfBlock
+LineTerminator
+Identifier "printf"
+RoundBracketOpen
+FormatSpecifier "\"%d\""
+EnumerationSeparator
+Identifier "sum"
+RoundBracketClose
+EndOfStatement
+LineTerminator
+ReturnKeyword
+Number "0"
+EndOfStatement
+LineTerminator
+EndOfBlock
+LineTerminator
+
+
+Lexing ./Examples/amToC0_bitsForUint.c:
+INPUT:
+
+"#include <stdio.h>\n\nint main() {\n  int a, b;\n  b = 0;\n  scanf(\"%d\", &a);\n  if (a >= 0) {\n    b = 1;\n    while (a / 2 > 0) {\n      a = a / 2;\n      b = b + 1;\n    }\n  }\n  printf(\"%d\", b);\n  return 0;\n}\n"
+
+TOKENS:
+
+IncludeStatement "#include <stdio.h>"
+LineTerminator
+LineTerminator
+PrimitiveTypeKeyword "int"
+Identifier "main"
+RoundBracketOpen
+RoundBracketClose
+BeginOfBlock
+LineTerminator
+PrimitiveTypeKeyword "int"
+Identifier "a"
+EnumerationSeparator
+Identifier "b"
+EndOfStatement
+LineTerminator
+Identifier "b"
+AssignmentOperator
+Number "0"
+EndOfStatement
+LineTerminator
+Identifier "scanf"
+RoundBracketOpen
+FormatSpecifier "\"%d\""
+EnumerationSeparator
+AmpersandOperator
+Identifier "a"
+RoundBracketClose
+EndOfStatement
+LineTerminator
+IfKeyword
+RoundBracketOpen
+Identifier "a"
+ComparisonOperator ">="
+Number "0"
+RoundBracketClose
+BeginOfBlock
+LineTerminator
+Identifier "b"
+AssignmentOperator
+Number "1"
+EndOfStatement
+LineTerminator
+WhileKeyword
+RoundBracketOpen
+Identifier "a"
+ArithmeticOperator "/"
+Number "2"
+ComparisonOperator ">"
+Number "0"
+RoundBracketClose
+BeginOfBlock
+LineTerminator
+Identifier "a"
+AssignmentOperator
+Identifier "a"
+ArithmeticOperator "/"
+Number "2"
+EndOfStatement
+LineTerminator
+Identifier "b"
+AssignmentOperator
+Identifier "b"
+ArithmeticOperator "+"
+Number "1"
+EndOfStatement
+LineTerminator
+EndOfBlock
+LineTerminator
+EndOfBlock
+LineTerminator
+Identifier "printf"
+RoundBracketOpen
+FormatSpecifier "\"%d\""
+EnumerationSeparator
+Identifier "b"
+RoundBracketClose
+EndOfStatement
+LineTerminator
+ReturnKeyword
+Number "0"
+EndOfStatement
+LineTerminator
+EndOfBlock
+LineTerminator
+
+
+Lexing ./Examples/am_zu_c0.c:
+INPUT:
+
+"#include <stdio.h>\n\nint main () {\n  int a, b, c;\n  scanf(\"%d\", &a);\n  b = 0;\n  c = 0;\n  while (a > 0) {\n    if (a % 2 == 0)\n      b = b + 1;\n    else\n      c = c + 1;\n    a = a / 10;\n  }\n  printf(\"%d\", b);\n  printf(\"%d\", c);\n  return 0;\n}\n"
+
+TOKENS:
+
+IncludeStatement "#include <stdio.h>"
+LineTerminator
+LineTerminator
+PrimitiveTypeKeyword "int"
+Identifier "main"
+RoundBracketOpen
+RoundBracketClose
+BeginOfBlock
+LineTerminator
+PrimitiveTypeKeyword "int"
+Identifier "a"
+EnumerationSeparator
+Identifier "b"
+EnumerationSeparator
+Identifier "c"
+EndOfStatement
+LineTerminator
+Identifier "scanf"
+RoundBracketOpen
+FormatSpecifier "\"%d\""
+EnumerationSeparator
+AmpersandOperator
+Identifier "a"
+RoundBracketClose
+EndOfStatement
+LineTerminator
+Identifier "b"
+AssignmentOperator
+Number "0"
+EndOfStatement
+LineTerminator
+Identifier "c"
+AssignmentOperator
+Number "0"
+EndOfStatement
+LineTerminator
+WhileKeyword
+RoundBracketOpen
+Identifier "a"
+ComparisonOperator ">"
+Number "0"
+RoundBracketClose
+BeginOfBlock
+LineTerminator
+IfKeyword
+RoundBracketOpen
+Identifier "a"
+ArithmeticOperator "%"
+Number "2"
+ComparisonOperator "=="
+Number "0"
+RoundBracketClose
+LineTerminator
+Identifier "b"
+AssignmentOperator
+Identifier "b"
+ArithmeticOperator "+"
+Number "1"
+EndOfStatement
+LineTerminator
+ElseKeyword
+LineTerminator
+Identifier "c"
+AssignmentOperator
+Identifier "c"
+ArithmeticOperator "+"
+Number "1"
+EndOfStatement
+LineTerminator
+Identifier "a"
+AssignmentOperator
+Identifier "a"
+ArithmeticOperator "/"
+Number "10"
+EndOfStatement
+LineTerminator
+EndOfBlock
+LineTerminator
+Identifier "printf"
+RoundBracketOpen
+FormatSpecifier "\"%d\""
+EnumerationSeparator
+Identifier "b"
+RoundBracketClose
+EndOfStatement
+LineTerminator
+Identifier "printf"
+RoundBracketOpen
+FormatSpecifier "\"%d\""
+EnumerationSeparator
+Identifier "c"
+RoundBracketClose
+EndOfStatement
+LineTerminator
+ReturnKeyword
+Number "0"
+EndOfStatement
+LineTerminator
+EndOfBlock
+LineTerminator
+
+
+Lexing ./Examples/dd0910_12.6b.c:
+INPUT:
+
+"#include <stdio.h>\n\nint main() {\n  int a, b;\n  b = 0;\n  scanf(\"%d\", &a);\n  while (a > 0) {\n    a = a - 2;\n    b = b + 1;\n  }\n  printf(\"%d\", b);\n  return 0;\n}\n"
+
+TOKENS:
+
+IncludeStatement "#include <stdio.h>"
+LineTerminator
+LineTerminator
+PrimitiveTypeKeyword "int"
+Identifier "main"
+RoundBracketOpen
+RoundBracketClose
+BeginOfBlock
+LineTerminator
+PrimitiveTypeKeyword "int"
+Identifier "a"
+EnumerationSeparator
+Identifier "b"
+EndOfStatement
+LineTerminator
+Identifier "b"
+AssignmentOperator
+Number "0"
+EndOfStatement
+LineTerminator
+Identifier "scanf"
+RoundBracketOpen
+FormatSpecifier "\"%d\""
+EnumerationSeparator
+AmpersandOperator
+Identifier "a"
+RoundBracketClose
+EndOfStatement
+LineTerminator
+WhileKeyword
+RoundBracketOpen
+Identifier "a"
+ComparisonOperator ">"
+Number "0"
+RoundBracketClose
+BeginOfBlock
+LineTerminator
+Identifier "a"
+AssignmentOperator
+Identifier "a"
+ArithmeticOperator "-"
+Number "2"
+EndOfStatement
+LineTerminator
+Identifier "b"
+AssignmentOperator
+Identifier "b"
+ArithmeticOperator "+"
+Number "1"
+EndOfStatement
+LineTerminator
+EndOfBlock
+LineTerminator
+Identifier "printf"
+RoundBracketOpen
+FormatSpecifier "\"%d\""
+EnumerationSeparator
+Identifier "b"
+RoundBracketClose
+EndOfStatement
+LineTerminator
+ReturnKeyword
+Number "0"
+EndOfStatement
+LineTerminator
+EndOfBlock
+LineTerminator
+
+
+Lexing ./Examples/div2.c:
+INPUT:
+
+"#include <stdio.h>\n\nint main() {\n  int x, y;\n  scanf (\"%d\", &x);\n  y = 0;\n  while (x > 0) {\n    if (x / 2 * 2 == x)\n      y = y + 1;\n    x = x - 1;\n  }\n  printf (\"%d\", y);\n  return 0;\n}\n"
+
+TOKENS:
+
+IncludeStatement "#include <stdio.h>"
+LineTerminator
+LineTerminator
+PrimitiveTypeKeyword "int"
+Identifier "main"
+RoundBracketOpen
+RoundBracketClose
+BeginOfBlock
+LineTerminator
+PrimitiveTypeKeyword "int"
+Identifier "x"
+EnumerationSeparator
+Identifier "y"
+EndOfStatement
+LineTerminator
+Identifier "scanf"
+RoundBracketOpen
+FormatSpecifier "\"%d\""
+EnumerationSeparator
+AmpersandOperator
+Identifier "x"
+RoundBracketClose
+EndOfStatement
+LineTerminator
+Identifier "y"
+AssignmentOperator
+Number "0"
+EndOfStatement
+LineTerminator
+WhileKeyword
+RoundBracketOpen
+Identifier "x"
+ComparisonOperator ">"
+Number "0"
+RoundBracketClose
+BeginOfBlock
+LineTerminator
+IfKeyword
+RoundBracketOpen
+Identifier "x"
+ArithmeticOperator "/"
+Number "2"
+ArithmeticOperator "*"
+Number "2"
+ComparisonOperator "=="
+Identifier "x"
+RoundBracketClose
+LineTerminator
+Identifier "y"
+AssignmentOperator
+Identifier "y"
+ArithmeticOperator "+"
+Number "1"
+EndOfStatement
+LineTerminator
+Identifier "x"
+AssignmentOperator
+Identifier "x"
+ArithmeticOperator "-"
+Number "1"
+EndOfStatement
+LineTerminator
+EndOfBlock
+LineTerminator
+Identifier "printf"
+RoundBracketOpen
+FormatSpecifier "\"%d\""
+EnumerationSeparator
+Identifier "y"
+RoundBracketClose
+EndOfStatement
+LineTerminator
+ReturnKeyword
+Number "0"
+EndOfStatement
+LineTerminator
+EndOfBlock
+LineTerminator
+
+
+Lexing ./Examples/iterierte_quersumme.c:
+INPUT:
+
+"#include <stdio.h>\n\nint main() {\n  int n, sum;\n  scanf(\"%d\", &n);\n  while (n > 9) {\n    sum = 0;\n    while (n != 0) {\n      sum = sum + n % 10;\n      n = n / 10;\n    }\n    n = sum;\n  }\n  printf(\"%d\", n);\n  return  0;\n}\n"
+
+TOKENS:
+
+IncludeStatement "#include <stdio.h>"
+LineTerminator
+LineTerminator
+PrimitiveTypeKeyword "int"
+Identifier "main"
+RoundBracketOpen
+RoundBracketClose
+BeginOfBlock
+LineTerminator
+PrimitiveTypeKeyword "int"
+Identifier "n"
+EnumerationSeparator
+Identifier "sum"
+EndOfStatement
+LineTerminator
+Identifier "scanf"
+RoundBracketOpen
+FormatSpecifier "\"%d\""
+EnumerationSeparator
+AmpersandOperator
+Identifier "n"
+RoundBracketClose
+EndOfStatement
+LineTerminator
+WhileKeyword
+RoundBracketOpen
+Identifier "n"
+ComparisonOperator ">"
+Number "9"
+RoundBracketClose
+BeginOfBlock
+LineTerminator
+Identifier "sum"
+AssignmentOperator
+Number "0"
+EndOfStatement
+LineTerminator
+WhileKeyword
+RoundBracketOpen
+Identifier "n"
+ComparisonOperator "!="
+Number "0"
+RoundBracketClose
+BeginOfBlock
+LineTerminator
+Identifier "sum"
+AssignmentOperator
+Identifier "sum"
+ArithmeticOperator "+"
+Identifier "n"
+ArithmeticOperator "%"
+Number "10"
+EndOfStatement
+LineTerminator
+Identifier "n"
+AssignmentOperator
+Identifier "n"
+ArithmeticOperator "/"
+Number "10"
+EndOfStatement
+LineTerminator
+EndOfBlock
+LineTerminator
+Identifier "n"
+AssignmentOperator
+Identifier "sum"
+EndOfStatement
+LineTerminator
+EndOfBlock
+LineTerminator
+Identifier "printf"
+RoundBracketOpen
+FormatSpecifier "\"%d\""
+EnumerationSeparator
+Identifier "n"
+RoundBracketClose
+EndOfStatement
+LineTerminator
+ReturnKeyword
+Number "0"
+EndOfStatement
+LineTerminator
+EndOfBlock
+LineTerminator
+
+
+Lexing ./Examples/klausur_130212a.c:
+INPUT:
+
+"#include <stdio.h>\n\nint main() {\n  int a, b, c;\n  scanf(\"%d\", &a);\n  b = 0;\n  c = 1;\n  while (a > 0) {\n    if ((a % 2) == 0)\n      printf(\"%d\", b);\n    else\n      printf(\"%d\", c);\n    a = a / 2;\n  }\n  return 0;\n}\n"
+
+TOKENS:
+
+IncludeStatement "#include <stdio.h>"
+LineTerminator
+LineTerminator
+PrimitiveTypeKeyword "int"
+Identifier "main"
+RoundBracketOpen
+RoundBracketClose
+BeginOfBlock
+LineTerminator
+PrimitiveTypeKeyword "int"
+Identifier "a"
+EnumerationSeparator
+Identifier "b"
+EnumerationSeparator
+Identifier "c"
+EndOfStatement
+LineTerminator
+Identifier "scanf"
+RoundBracketOpen
+FormatSpecifier "\"%d\""
+EnumerationSeparator
+AmpersandOperator
+Identifier "a"
+RoundBracketClose
+EndOfStatement
+LineTerminator
+Identifier "b"
+AssignmentOperator
+Number "0"
+EndOfStatement
+LineTerminator
+Identifier "c"
+AssignmentOperator
+Number "1"
+EndOfStatement
+LineTerminator
+WhileKeyword
+RoundBracketOpen
+Identifier "a"
+ComparisonOperator ">"
+Number "0"
+RoundBracketClose
+BeginOfBlock
+LineTerminator
+IfKeyword
+RoundBracketOpen
+RoundBracketOpen
+Identifier "a"
+ArithmeticOperator "%"
+Number "2"
+RoundBracketClose
+ComparisonOperator "=="
+Number "0"
+RoundBracketClose
+LineTerminator
+Identifier "printf"
+RoundBracketOpen
+FormatSpecifier "\"%d\""
+EnumerationSeparator
+Identifier "b"
+RoundBracketClose
+EndOfStatement
+LineTerminator
+ElseKeyword
+LineTerminator
+Identifier "printf"
+RoundBracketOpen
+FormatSpecifier "\"%d\""
+EnumerationSeparator
+Identifier "c"
+RoundBracketClose
+EndOfStatement
+LineTerminator
+Identifier "a"
+AssignmentOperator
+Identifier "a"
+ArithmeticOperator "/"
+Number "2"
+EndOfStatement
+LineTerminator
+EndOfBlock
+LineTerminator
+ReturnKeyword
+Number "0"
+EndOfStatement
+LineTerminator
+EndOfBlock
+LineTerminator
+
+
+Lexing ./Examples/klausur_130315a.c:
+INPUT:
+
+"#include <stdio.h>\n\nint main() {\n  int a, b;\n  b = 0;\n  scanf(\"%d\", &a);\n  while (a > 0) {\n    if (a % 2 == 0)\n      b = b + 1;\n    else\n      b = 0;\n    scanf(\"%d\", &a);\n  }\n  printf(\"%d\", b);\n  return 0;\n}\n"
+
+TOKENS:
+
+IncludeStatement "#include <stdio.h>"
+LineTerminator
+LineTerminator
+PrimitiveTypeKeyword "int"
+Identifier "main"
+RoundBracketOpen
+RoundBracketClose
+BeginOfBlock
+LineTerminator
+PrimitiveTypeKeyword "int"
+Identifier "a"
+EnumerationSeparator
+Identifier "b"
+EndOfStatement
+LineTerminator
+Identifier "b"
+AssignmentOperator
+Number "0"
+EndOfStatement
+LineTerminator
+Identifier "scanf"
+RoundBracketOpen
+FormatSpecifier "\"%d\""
+EnumerationSeparator
+AmpersandOperator
+Identifier "a"
+RoundBracketClose
+EndOfStatement
+LineTerminator
+WhileKeyword
+RoundBracketOpen
+Identifier "a"
+ComparisonOperator ">"
+Number "0"
+RoundBracketClose
+BeginOfBlock
+LineTerminator
+IfKeyword
+RoundBracketOpen
+Identifier "a"
+ArithmeticOperator "%"
+Number "2"
+ComparisonOperator "=="
+Number "0"
+RoundBracketClose
+LineTerminator
+Identifier "b"
+AssignmentOperator
+Identifier "b"
+ArithmeticOperator "+"
+Number "1"
+EndOfStatement
+LineTerminator
+ElseKeyword
+LineTerminator
+Identifier "b"
+AssignmentOperator
+Number "0"
+EndOfStatement
+LineTerminator
+Identifier "scanf"
+RoundBracketOpen
+FormatSpecifier "\"%d\""
+EnumerationSeparator
+AmpersandOperator
+Identifier "a"
+RoundBracketClose
+EndOfStatement
+LineTerminator
+EndOfBlock
+LineTerminator
+Identifier "printf"
+RoundBracketOpen
+FormatSpecifier "\"%d\""
+EnumerationSeparator
+Identifier "b"
+RoundBracketClose
+EndOfStatement
+LineTerminator
+ReturnKeyword
+Number "0"
+EndOfStatement
+LineTerminator
+EndOfBlock
+LineTerminator
+
+
+Lexing ./Examples/maxdiff.c:
+INPUT:
+
+"#include <stdio.h>\n\nint main() {\n  int z, d, min, max;\n  min = 0;\n  max = 0;\n  scanf(\"%d\", & z);\n  while (z > 0) {\n    if (min > z)\n      min = z;\n    else if (min == 0)\n      min = z;\n    if (max < z)\n      max = z;\n    scanf(\"%d\", &z);\n  }\n  d = max - min;\n  printf(\"%d\", d);\n  return 0;\n}\n"
+
+TOKENS:
+
+IncludeStatement "#include <stdio.h>"
+LineTerminator
+LineTerminator
+PrimitiveTypeKeyword "int"
+Identifier "main"
+RoundBracketOpen
+RoundBracketClose
+BeginOfBlock
+LineTerminator
+PrimitiveTypeKeyword "int"
+Identifier "z"
+EnumerationSeparator
+Identifier "d"
+EnumerationSeparator
+Identifier "min"
+EnumerationSeparator
+Identifier "max"
+EndOfStatement
+LineTerminator
+Identifier "min"
+AssignmentOperator
+Number "0"
+EndOfStatement
+LineTerminator
+Identifier "max"
+AssignmentOperator
+Number "0"
+EndOfStatement
+LineTerminator
+Identifier "scanf"
+RoundBracketOpen
+FormatSpecifier "\"%d\""
+EnumerationSeparator
+AmpersandOperator
+Identifier "z"
+RoundBracketClose
+EndOfStatement
+LineTerminator
+WhileKeyword
+RoundBracketOpen
+Identifier "z"
+ComparisonOperator ">"
+Number "0"
+RoundBracketClose
+BeginOfBlock
+LineTerminator
+IfKeyword
+RoundBracketOpen
+Identifier "min"
+ComparisonOperator ">"
+Identifier "z"
+RoundBracketClose
+LineTerminator
+Identifier "min"
+AssignmentOperator
+Identifier "z"
+EndOfStatement
+LineTerminator
+ElseKeyword
+IfKeyword
+RoundBracketOpen
+Identifier "min"
+ComparisonOperator "=="
+Number "0"
+RoundBracketClose
+LineTerminator
+Identifier "min"
+AssignmentOperator
+Identifier "z"
+EndOfStatement
+LineTerminator
+IfKeyword
+RoundBracketOpen
+Identifier "max"
+ComparisonOperator "<"
+Identifier "z"
+RoundBracketClose
+LineTerminator
+Identifier "max"
+AssignmentOperator
+Identifier "z"
+EndOfStatement
+LineTerminator
+Identifier "scanf"
+RoundBracketOpen
+FormatSpecifier "\"%d\""
+EnumerationSeparator
+AmpersandOperator
+Identifier "z"
+RoundBracketClose
+EndOfStatement
+LineTerminator
+EndOfBlock
+LineTerminator
+Identifier "d"
+AssignmentOperator
+Identifier "max"
+ArithmeticOperator "-"
+Identifier "min"
+EndOfStatement
+LineTerminator
+Identifier "printf"
+RoundBracketOpen
+FormatSpecifier "\"%d\""
+EnumerationSeparator
+Identifier "d"
+RoundBracketClose
+EndOfStatement
+LineTerminator
+ReturnKeyword
+Number "0"
+EndOfStatement
+LineTerminator
+EndOfBlock
+LineTerminator
+
+
+Lexing ./Examples/nachklausur_210312.c:
+INPUT:
+
+"#include <stdio.h>\n\nint main() {\n  int x, y;\n  y = 0;\n  scanf(\"%d\", &x);\n  while (x > 0) {\n    if (x % 2 == 0) {\n      x = x / 2;\n    } else {\n      x = x - 1;\n      y = y + 1;\n    }\n    printf(\"%d\", x);\n  }\n  printf(\"%d\", y);\n  return 0;\n}\n"
+
+TOKENS:
+
+IncludeStatement "#include <stdio.h>"
+LineTerminator
+LineTerminator
+PrimitiveTypeKeyword "int"
+Identifier "main"
+RoundBracketOpen
+RoundBracketClose
+BeginOfBlock
+LineTerminator
+PrimitiveTypeKeyword "int"
+Identifier "x"
+EnumerationSeparator
+Identifier "y"
+EndOfStatement
+LineTerminator
+Identifier "y"
+AssignmentOperator
+Number "0"
+EndOfStatement
+LineTerminator
+Identifier "scanf"
+RoundBracketOpen
+FormatSpecifier "\"%d\""
+EnumerationSeparator
+AmpersandOperator
+Identifier "x"
+RoundBracketClose
+EndOfStatement
+LineTerminator
+WhileKeyword
+RoundBracketOpen
+Identifier "x"
+ComparisonOperator ">"
+Number "0"
+RoundBracketClose
+BeginOfBlock
+LineTerminator
+IfKeyword
+RoundBracketOpen
+Identifier "x"
+ArithmeticOperator "%"
+Number "2"
+ComparisonOperator "=="
+Number "0"
+RoundBracketClose
+BeginOfBlock
+LineTerminator
+Identifier "x"
+AssignmentOperator
+Identifier "x"
+ArithmeticOperator "/"
+Number "2"
+EndOfStatement
+LineTerminator
+EndOfBlock
+ElseKeyword
+BeginOfBlock
+LineTerminator
+Identifier "x"
+AssignmentOperator
+Identifier "x"
+ArithmeticOperator "-"
+Number "1"
+EndOfStatement
+LineTerminator
+Identifier "y"
+AssignmentOperator
+Identifier "y"
+ArithmeticOperator "+"
+Number "1"
+EndOfStatement
+LineTerminator
+EndOfBlock
+LineTerminator
+Identifier "printf"
+RoundBracketOpen
+FormatSpecifier "\"%d\""
+EnumerationSeparator
+Identifier "x"
+RoundBracketClose
+EndOfStatement
+LineTerminator
+EndOfBlock
+LineTerminator
+Identifier "printf"
+RoundBracketOpen
+FormatSpecifier "\"%d\""
+EnumerationSeparator
+Identifier "y"
+RoundBracketClose
+EndOfStatement
+LineTerminator
+ReturnKeyword
+Number "0"
+EndOfStatement
+LineTerminator
+EndOfBlock
+LineTerminator
+
+
+Lexing ./Examples/plusminus.c:
+INPUT:
+
+"#include <stdio.h>\n\nint main() {\n  int a, b, anz;\n  anz = 0;\n  scanf(\"%d\", &a);\n  if (a > 0)\n    if (a % 3 == 0)\n      anz = anz + 1;\n  scanf(\"%d\", &b);\n  if (b > 0)\n    if (b % 3 == 0)\n      anz = anz + 1;\n  while (a + b != 0) {\n    a = b;\n    scanf(\"%d\", &b);\n    if (b > 0)\n      if (b % 3 == 0)\n        anz = anz + 1;\n  }\n  printf(\"%d\", anz);\n  return 0;\n}\n"
+
+TOKENS:
+
+IncludeStatement "#include <stdio.h>"
+LineTerminator
+LineTerminator
+PrimitiveTypeKeyword "int"
+Identifier "main"
+RoundBracketOpen
+RoundBracketClose
+BeginOfBlock
+LineTerminator
+PrimitiveTypeKeyword "int"
+Identifier "a"
+EnumerationSeparator
+Identifier "b"
+EnumerationSeparator
+Identifier "anz"
+EndOfStatement
+LineTerminator
+Identifier "anz"
+AssignmentOperator
+Number "0"
+EndOfStatement
+LineTerminator
+Identifier "scanf"
+RoundBracketOpen
+FormatSpecifier "\"%d\""
+EnumerationSeparator
+AmpersandOperator
+Identifier "a"
+RoundBracketClose
+EndOfStatement
+LineTerminator
+IfKeyword
+RoundBracketOpen
+Identifier "a"
+ComparisonOperator ">"
+Number "0"
+RoundBracketClose
+LineTerminator
+IfKeyword
+RoundBracketOpen
+Identifier "a"
+ArithmeticOperator "%"
+Number "3"
+ComparisonOperator "=="
+Number "0"
+RoundBracketClose
+LineTerminator
+Identifier "anz"
+AssignmentOperator
+Identifier "anz"
+ArithmeticOperator "+"
+Number "1"
+EndOfStatement
+LineTerminator
+Identifier "scanf"
+RoundBracketOpen
+FormatSpecifier "\"%d\""
+EnumerationSeparator
+AmpersandOperator
+Identifier "b"
+RoundBracketClose
+EndOfStatement
+LineTerminator
+IfKeyword
+RoundBracketOpen
+Identifier "b"
+ComparisonOperator ">"
+Number "0"
+RoundBracketClose
+LineTerminator
+IfKeyword
+RoundBracketOpen
+Identifier "b"
+ArithmeticOperator "%"
+Number "3"
+ComparisonOperator "=="
+Number "0"
+RoundBracketClose
+LineTerminator
+Identifier "anz"
+AssignmentOperator
+Identifier "anz"
+ArithmeticOperator "+"
+Number "1"
+EndOfStatement
+LineTerminator
+WhileKeyword
+RoundBracketOpen
+Identifier "a"
+ArithmeticOperator "+"
+Identifier "b"
+ComparisonOperator "!="
+Number "0"
+RoundBracketClose
+BeginOfBlock
+LineTerminator
+Identifier "a"
+AssignmentOperator
+Identifier "b"
+EndOfStatement
+LineTerminator
+Identifier "scanf"
+RoundBracketOpen
+FormatSpecifier "\"%d\""
+EnumerationSeparator
+AmpersandOperator
+Identifier "b"
+RoundBracketClose
+EndOfStatement
+LineTerminator
+IfKeyword
+RoundBracketOpen
+Identifier "b"
+ComparisonOperator ">"
+Number "0"
+RoundBracketClose
+LineTerminator
+IfKeyword
+RoundBracketOpen
+Identifier "b"
+ArithmeticOperator "%"
+Number "3"
+ComparisonOperator "=="
+Number "0"
+RoundBracketClose
+LineTerminator
+Identifier "anz"
+AssignmentOperator
+Identifier "anz"
+ArithmeticOperator "+"
+Number "1"
+EndOfStatement
+LineTerminator
+EndOfBlock
+LineTerminator
+Identifier "printf"
+RoundBracketOpen
+FormatSpecifier "\"%d\""
+EnumerationSeparator
+Identifier "anz"
+RoundBracketClose
+EndOfStatement
+LineTerminator
+ReturnKeyword
+Number "0"
+EndOfStatement
+LineTerminator
+EndOfBlock
+LineTerminator
+
+
+Lexing ./Examples/quersumme.c:
+INPUT:
+
+"#include <stdio.h>\n\nint main() {\n  int e, s;\n  scanf(\"%d\", &e);\n  s = 0;\n  while (e > 0) {\n    s = s + e % 10;\n    e = e / 10;\n  }\n  printf(\"%d\", s);\n  return 0;\n}\n"
+
+TOKENS:
+
+IncludeStatement "#include <stdio.h>"
+LineTerminator
+LineTerminator
+PrimitiveTypeKeyword "int"
+Identifier "main"
+RoundBracketOpen
+RoundBracketClose
+BeginOfBlock
+LineTerminator
+PrimitiveTypeKeyword "int"
+Identifier "e"
+EnumerationSeparator
+Identifier "s"
+EndOfStatement
+LineTerminator
+Identifier "scanf"
+RoundBracketOpen
+FormatSpecifier "\"%d\""
+EnumerationSeparator
+AmpersandOperator
+Identifier "e"
+RoundBracketClose
+EndOfStatement
+LineTerminator
+Identifier "s"
+AssignmentOperator
+Number "0"
+EndOfStatement
+LineTerminator
+WhileKeyword
+RoundBracketOpen
+Identifier "e"
+ComparisonOperator ">"
+Number "0"
+RoundBracketClose
+BeginOfBlock
+LineTerminator
+Identifier "s"
+AssignmentOperator
+Identifier "s"
+ArithmeticOperator "+"
+Identifier "e"
+ArithmeticOperator "%"
+Number "10"
+EndOfStatement
+LineTerminator
+Identifier "e"
+AssignmentOperator
+Identifier "e"
+ArithmeticOperator "/"
+Number "10"
+EndOfStatement
+LineTerminator
+EndOfBlock
+LineTerminator
+Identifier "printf"
+RoundBracketOpen
+FormatSpecifier "\"%d\""
+EnumerationSeparator
+Identifier "s"
+RoundBracketClose
+EndOfStatement
+LineTerminator
+ReturnKeyword
+Number "0"
+EndOfStatement
+LineTerminator
+EndOfBlock
+LineTerminator
+
+
+Lexing ./Examples/sumOfOddDigits.c:
+INPUT:
+
+"#include <stdio.h>\n\nint main() {\n  int a, b, c;\n  scanf(\"%d\", &a);\n  b = 0;\n  while (a != 0) {\n    c = a % 10;\n    if (c % 2 != 0)\n      b = c + b;\n    a = a / 10;\n  }\n  printf(\"%d\", b);\n  return 0;\n}\n"
+
+TOKENS:
+
+IncludeStatement "#include <stdio.h>"
+LineTerminator
+LineTerminator
+PrimitiveTypeKeyword "int"
+Identifier "main"
+RoundBracketOpen
+RoundBracketClose
+BeginOfBlock
+LineTerminator
+PrimitiveTypeKeyword "int"
+Identifier "a"
+EnumerationSeparator
+Identifier "b"
+EnumerationSeparator
+Identifier "c"
+EndOfStatement
+LineTerminator
+Identifier "scanf"
+RoundBracketOpen
+FormatSpecifier "\"%d\""
+EnumerationSeparator
+AmpersandOperator
+Identifier "a"
+RoundBracketClose
+EndOfStatement
+LineTerminator
+Identifier "b"
+AssignmentOperator
+Number "0"
+EndOfStatement
+LineTerminator
+WhileKeyword
+RoundBracketOpen
+Identifier "a"
+ComparisonOperator "!="
+Number "0"
+RoundBracketClose
+BeginOfBlock
+LineTerminator
+Identifier "c"
+AssignmentOperator
+Identifier "a"
+ArithmeticOperator "%"
+Number "10"
+EndOfStatement
+LineTerminator
+IfKeyword
+RoundBracketOpen
+Identifier "c"
+ArithmeticOperator "%"
+Number "2"
+ComparisonOperator "!="
+Number "0"
+RoundBracketClose
+LineTerminator
+Identifier "b"
+AssignmentOperator
+Identifier "c"
+ArithmeticOperator "+"
+Identifier "b"
+EndOfStatement
+LineTerminator
+Identifier "a"
+AssignmentOperator
+Identifier "a"
+ArithmeticOperator "/"
+Number "10"
+EndOfStatement
+LineTerminator
+EndOfBlock
+LineTerminator
+Identifier "printf"
+RoundBracketOpen
+FormatSpecifier "\"%d\""
+EnumerationSeparator
+Identifier "b"
+RoundBracketClose
+EndOfStatement
+LineTerminator
+ReturnKeyword
+Number "0"
+EndOfStatement
+LineTerminator
+EndOfBlock
+LineTerminator
+
+
+Lexing ./Examples/zinseszins.c:
+INPUT:
+
+"#include <stdio.h>\n\nint main() {\n  int b, j, z;\n  scanf(\"%d\", &z);\n  b = 100000;\n  if (z > 0) {\n    z = 100 + z;\n    j = 0;\n    while (b < 200000) {\n      b = b * z / 100;\n      j = j + 1;\n    }\n  }\n  else\n    j = 0 - 1;\n  printf(\"%d\", j);\n  return 0;\n}\n"
+
+TOKENS:
+
+IncludeStatement "#include <stdio.h>"
+LineTerminator
+LineTerminator
+PrimitiveTypeKeyword "int"
+Identifier "main"
+RoundBracketOpen
+RoundBracketClose
+BeginOfBlock
+LineTerminator
+PrimitiveTypeKeyword "int"
+Identifier "b"
+EnumerationSeparator
+Identifier "j"
+EnumerationSeparator
+Identifier "z"
+EndOfStatement
+LineTerminator
+Identifier "scanf"
+RoundBracketOpen
+FormatSpecifier "\"%d\""
+EnumerationSeparator
+AmpersandOperator
+Identifier "z"
+RoundBracketClose
+EndOfStatement
+LineTerminator
+Identifier "b"
+AssignmentOperator
+Number "100000"
+EndOfStatement
+LineTerminator
+IfKeyword
+RoundBracketOpen
+Identifier "z"
+ComparisonOperator ">"
+Number "0"
+RoundBracketClose
+BeginOfBlock
+LineTerminator
+Identifier "z"
+AssignmentOperator
+Number "100"
+ArithmeticOperator "+"
+Identifier "z"
+EndOfStatement
+LineTerminator
+Identifier "j"
+AssignmentOperator
+Number "0"
+EndOfStatement
+LineTerminator
+WhileKeyword
+RoundBracketOpen
+Identifier "b"
+ComparisonOperator "<"
+Number "200000"
+RoundBracketClose
+BeginOfBlock
+LineTerminator
+Identifier "b"
+AssignmentOperator
+Identifier "b"
+ArithmeticOperator "*"
+Identifier "z"
+ArithmeticOperator "/"
+Number "100"
+EndOfStatement
+LineTerminator
+Identifier "j"
+AssignmentOperator
+Identifier "j"
+ArithmeticOperator "+"
+Number "1"
+EndOfStatement
+LineTerminator
+EndOfBlock
+LineTerminator
+EndOfBlock
+LineTerminator
+ElseKeyword
+LineTerminator
+Identifier "j"
+AssignmentOperator
+Number "0"
+ArithmeticOperator "-"
+Number "1"
+EndOfStatement
+LineTerminator
+Identifier "printf"
+RoundBracketOpen
+FormatSpecifier "\"%d\""
+EnumerationSeparator
+Identifier "j"
+RoundBracketClose
+EndOfStatement
+LineTerminator
+ReturnKeyword
+Number "0"
+EndOfStatement
+LineTerminator
+EndOfBlock
+LineTerminator
+
+
